@@ -6,7 +6,7 @@
 
 // Set MATRIX_PANEL_WIDTH and MATRIX_PANEL_HEIGHT to the width and height of your matrix panel!
 #ifndef MATRIX_PANEL_WIDTH
-#define MATRIX_PANEL_WIDTH 64
+#define MATRIX_PANEL_WIDTH 128
 #endif
 #ifndef MATRIX_PANEL_HEIGHT
 #define MATRIX_PANEL_HEIGHT 64
@@ -47,7 +47,7 @@
 // Example:
 // The P3-64*64-32S-V2.0 is a standard Hub75 panel with two rows multiplexed, so define HUB75_MULTIPLEX_2_ROWS should be correct
 //
-// #define HUB75_MULTIPLEX_2_ROWS      // default - two rows lit simultaneously
+#define HUB75_MULTIPLEX_2_ROWS      // default - two rows lit simultaneously
 // #define HUB75_P10_3535_16X32_4S     // four rows lit simultaneously (can be defined via CMake)
 // #define HUB75_P3_1415_16S_64X64_S31 // four rows lit simultaneously
 //
@@ -56,7 +56,7 @@
 #if !defined(HUB75_MULTIPLEX_2_ROWS) && !defined(HUB75_P10_3535_16X32_4S) && !defined(HUB75_P3_1415_16S_64X64_S31)
 #define HUB75_MULTIPLEX_2_ROWS // two rows lit simultaneously
 #endif
-
+ 
 // If panel type FM6126A or panel type RUL6024 is selected, an initialisation sequence is sent to the panel
 #define PANEL_GENERIC 0
 #define PANEL_FM6126A 1
@@ -77,7 +77,7 @@
 // For panels with height less or equal to 16 rows try a factor of 8.0f
 // For panels with height less or equal to 32 rows try a factor of 2.0f or 4.0f
 // Even for panels with height less or equal to 62 rows a factor of about 2.0f might solve such an issue
-#define SM_CLOCKDIV_FACTOR 1.0f
+#define SM_CLOCKDIV_FACTOR 2.0f
 #endif
 
 // --- modifications below this line might imply changes in source code ---
