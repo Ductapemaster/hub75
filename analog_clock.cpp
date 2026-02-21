@@ -91,10 +91,12 @@ public:
 
             set_pen(clock_digits);
 
-            text("12", Point(l / 2 - 7, 1), false, 0.5f, 0.0, false);
-            text("3", Point(l - 8, l / 2 - 7), false, 0.5f, 0.0, false);
-            text("6", Point(l / 2 - 2, l - 14), false, 0.5f, 0.0, false);
-            text("9", Point(1, l / 2 - 7), false, 0.5f, 0.0, false);
+            // Digit positions relative to centerX/centerY so they work on any aspect ratio.
+            // r is already clamped to the shorter axis, so digits sit just inside the clock face.
+            text("12", Point((int)(centerX - 7),              (int)(centerY - r - 1)),  false, 0.5f, 0.0, false);
+            text("3",  Point((int)(centerX + r - 7),          (int)(centerY - 7)),       false, 0.5f, 0.0, false);
+            text("6",  Point((int)(centerX - 2),              (int)(centerY + r - 13)), false, 0.5f, 0.0, false);
+            text("9",  Point((int)(centerX - r + 1),          (int)(centerY - 7)),       false, 0.5f, 0.0, false);
 
             for (auto i = 0; i < 12; i++)
             {
